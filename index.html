@@ -1,9 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Akshat Pandey - Personal Portfolio">
+  <meta name="description" content="Akshat Pandey - B.Tech CSE Student at South Asian University, Delhi">
   <title>Akshat Pandey | Portfolio</title>
 
   <style>
@@ -182,6 +183,35 @@
       margin-bottom: 18px;
     }
 
+    /* EDUCATION */
+
+    .education-card {
+      max-width: 700px;
+      margin: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 35px;
+      border-radius: 12px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .education-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .education-card h3 {
+      color: var(--accent);
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .education-card p {
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
     /* SKILLS */
 
     .skills-grid {
@@ -357,6 +387,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -378,13 +409,19 @@
           I'm <span>Akshat Pandey</span>
         </h1>
 
-        <h2>Student | Aspiring Developer</h2>
+        <h2>B.Tech CSE Student | Aspiring Developer</h2>
+
+        <p class="hello">
+          South Asian University, New Delhi
+        </p>
 
         <p>
-          I am passionate about technology, programming and
-          creating meaningful digital experiences.
-          I enjoy learning new skills, solving problems
-          and turning ideas into projects.
+          I am a Bachelor of Technology student pursuing
+          Computer Science and Engineering at South Asian
+          University, New Delhi. I am passionate about
+          technology, programming and creating meaningful
+          digital experiences. I enjoy learning new skills,
+          solving problems and turning ideas into projects.
         </p>
 
         <a href="#projects" class="btn">Explore My Work</a>
@@ -408,15 +445,22 @@
         <div class="about-content">
 
           <p>
-            Hi! I'm Akshat Pandey, a computer science student
-            with an interest in programming and technology.
+            Hi! I'm Akshat Pandey, a B.Tech Computer Science
+            and Engineering student at South Asian University,
+            New Delhi.
           </p>
 
           <p>
-            I believe in continuous learning and improving
-            my technical skills through practical experience.
-            I enjoy exploring new technologies and building
-            projects that help me grow as a developer.
+            I am passionate about programming, technology
+            and software development. I believe in continuous
+            learning and improving my technical skills
+            through practical experience.
+          </p>
+
+          <p>
+            I enjoy exploring new technologies, building
+            projects and developing solutions that help
+            me grow as a developer.
           </p>
 
           <p>
@@ -426,6 +470,32 @@
           </p>
 
         </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+
+    <section id="education">
+      <div class="container">
+
+        <h2 class="section-title">
+          My <span>Education</span>
+        </h2>
+
+        <div class="education-card">
+
+          <h3>Bachelor of Technology (B.Tech)</h3>
+
+          <p><strong>Computer Science and Engineering</strong></p>
+
+          <p>South Asian University (SAU)</p>
+
+          <p>New Delhi, India</p>
+
+          <p>Undergraduate Student</p>
+
+        </div>
+
       </div>
     </section>
 
@@ -670,3 +740,4 @@
 
 </body>
 </html>
+```
