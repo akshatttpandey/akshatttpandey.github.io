@@ -1,9 +1,672 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Meri Website</title>
-  </head>
-  <body>
-    <h1>Hello! Ye meri GitHub website hai.</h1>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Akshat Pandey - Personal Portfolio">
+  <title>Akshat Pandey | Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg: #0b1120;
+      --card: #151e30;
+      --text: #f1f5f9;
+      --muted: #a5b4c8;
+      --accent: #38bdf8;
+      --border: #263449;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 88%;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.95);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      color: white;
+      border: none;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .hello {
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 72px);
+      line-height: 1.2;
+      margin: 15px 0;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero h2 {
+      color: var(--muted);
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #07111f;
+      padding: 12px 25px;
+      border-radius: 7px;
+      font-weight: bold;
+      transition: 0.3s;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      margin-left: 10px;
+    }
+
+    /* COMMON SECTIONS */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 35px;
+      margin-bottom: 45px;
+    }
+
+    .section-title span {
+      color: var(--accent);
+    }
+
+    /* ABOUT */
+
+    .about-content {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 18px;
+    }
+
+    /* SKILLS */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 12px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .skill-card h3 {
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+    }
+
+    /* PROJECTS */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .project-card h3 {
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .project-link {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* CONTACT */
+
+    .contact-box {
+      max-width: 650px;
+      margin: auto;
+      background: var(--card);
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-box input,
+    .contact-box textarea {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 15px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: white;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .contact-box textarea {
+      height: 130px;
+      resize: vertical;
+    }
+
+    .contact-box input:focus,
+    .contact-box textarea:focus {
+      outline: 1px solid var(--accent);
+    }
+
+    /* FOOTER */
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* MOBILE RESPONSIVENESS */
+
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--card);
+        padding: 25px;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 75vh;
+      }
+
+      .hero h2 {
+        font-size: 20px;
+      }
+
+      .btn-outline {
+        margin: 12px 0 0;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header>
+    <nav class="container">
+
+      <a href="#home" class="logo">Akshat.</a>
+
+      <button class="menu-btn" id="menuBtn"
+        aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+  <!-- HOME -->
+
+  <main>
+    <section class="hero container" id="home">
+
+      <div class="hero-content">
+
+        <p class="hello">HELLO, WELCOME TO MY PORTFOLIO</p>
+
+        <h1>
+          I'm <span>Akshat Pandey</span>
+        </h1>
+
+        <h2>Student | Aspiring Developer</h2>
+
+        <p>
+          I am passionate about technology, programming and
+          creating meaningful digital experiences.
+          I enjoy learning new skills, solving problems
+          and turning ideas into projects.
+        </p>
+
+        <a href="#projects" class="btn">Explore My Work</a>
+
+        <a href="#contact" class="btn btn-outline">
+          Contact Me
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+      <div class="container">
+
+        <h2 class="section-title">
+          About <span>Me</span>
+        </h2>
+
+        <div class="about-content">
+
+          <p>
+            Hi! I'm Akshat Pandey, a computer science student
+            with an interest in programming and technology.
+          </p>
+
+          <p>
+            I believe in continuous learning and improving
+            my technical skills through practical experience.
+            I enjoy exploring new technologies and building
+            projects that help me grow as a developer.
+          </p>
+
+          <p>
+            My goal is to become a skilled developer,
+            work on innovative ideas and make a positive
+            contribution to the technology community.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+      <div class="container">
+
+        <h2 class="section-title">
+          My <span>Skills</span>
+        </h2>
+
+        <div class="skills-grid">
+
+          <div class="skill-card">
+            <h3>C Programming</h3>
+            <p>Learning programming logic,
+              functions and pointers.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>HTML</h3>
+            <p>Building structured web pages
+              and website layouts.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>CSS</h3>
+            <p>Creating modern designs
+              and responsive layouts.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>JavaScript</h3>
+            <p>Exploring interactive
+              web development.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>Git & GitHub</h3>
+            <p>Learning version control
+              and project management.</p>
+          </div>
+
+          <div class="skill-card">
+            <h3>Problem Solving</h3>
+            <p>Developing logical thinking
+              through coding practice.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+      <div class="container">
+
+        <h2 class="section-title">
+          My <span>Projects</span>
+        </h2>
+
+        <div class="projects-grid">
+
+          <div class="project-card">
+            <h3>C Programming Practice</h3>
+
+            <p>
+              A collection of C programming exercises
+              covering functions, pointers, arrays
+              and problem-solving.
+            </p>
+
+            <a href="#" class="project-link">
+              Add GitHub Link →
+            </a>
+          </div>
+
+          <div class="project-card">
+            <h3>Personal Portfolio</h3>
+
+            <p>
+              A responsive personal portfolio website
+              created using HTML, CSS and JavaScript
+              to showcase my skills and projects.
+            </p>
+
+            <a href="#" class="project-link">
+              Add Project Link →
+            </a>
+          </div>
+
+          <div class="project-card">
+            <h3>Future Project</h3>
+
+            <p>
+              A space for my upcoming programming
+              and development projects.
+            </p>
+
+            <a href="#contact" class="project-link">
+              Coming Soon →
+            </a>
+          </div>
+
+          <div class="project-card">
+            <h3>More Projects</h3>
+
+            <p>
+              More projects will be added as
+              I continue learning and developing.
+            </p>
+
+            <a href="#contact" class="project-link">
+              Stay Connected →
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+      <div class="container">
+
+        <h2 class="section-title">
+          Contact <span>Me</span>
+        </h2>
+
+        <div class="contact-box">
+
+          <form id="contactForm">
+
+            <input
+              type="text"
+              id="name"
+              placeholder="Your Name"
+              required>
+
+            <input
+              type="email"
+              id="email"
+              placeholder="Your Email"
+              required>
+
+            <textarea
+              id="message"
+              placeholder="Your Message"
+              required></textarea>
+
+            <button type="submit" class="btn">
+              Send Message →
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>
+      © <span id="year"></span> Akshat Pandey.
+      All Rights Reserved.
+    </p>
+
+    <p>Designed and developed by Akshat Pandey.</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // Mobile navigation
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", function() {
+      navLinks.classList.toggle("active");
+
+      const isOpen = navLinks.classList.contains("active");
+      menuBtn.setAttribute("aria-expanded", isOpen);
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // Close menu after clicking a link
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Automatic copyright year
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Contact form
+
+    document.getElementById("contactForm")
+      .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message").value;
+
+        // Replace with your actual email address
+
+        const myEmail = "your-email@example.com";
+
+        const subject = encodeURIComponent(
+          "Portfolio Contact from " + name
+        );
+
+        const body = encodeURIComponent(
+          "Name: " + name +
+          "\nEmail: " + email +
+          "\nMessage: " + message
+        );
+
+        window.location.href =
+          "mailto:" + myEmail +
+          "?subject=" + subject +
+          "&body=" + body;
+
+      });
+
+  </script>
+
+</body>
 </html>
